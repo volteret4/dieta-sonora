@@ -61,13 +61,13 @@ Para actualizar cada día, añade esto al cron del host:
 
 Los datos generados viven en `data/` y sobreviven a una reconstrucción.
 
-## Instalación desde REPEAT-ONE
+## Instalación desde tumtumpa
 
-Este módulo forma parte de [REPEAT-ONE](https://github.com/volteret4/repeat-one-web), que permite elegir qué módulos instalar: [ver la instalación](https://github.com/volteret4/repeat-one-web#instalación). Allí se llama `dieta_sonora`.
+Este módulo forma parte de [tumtumpa](https://github.com/volteret4/tumtumpa-web), que permite elegir qué módulos instalar: [ver la instalación](https://github.com/volteret4/tumtumpa-web#instalación). Allí se llama `dieta_sonora`.
 
 ## Versión pública
 
-Hay una [versión para navegador](https://volteret4.github.io/repeat-one-web/dieta-sonora/) que no necesita servidor: obtiene los discos de tu cuenta de Muspy y los guarda en tu navegador, sin calendario, NAS ni descargas.
+Hay una [versión para navegador](https://volteret4.github.io/tumtumpa-web/dieta-sonora/) que no necesita servidor: obtiene los discos de tu cuenta de Muspy y los guarda en tu navegador, sin calendario, NAS ni descargas.
 
 ## Seguridad
 
