@@ -23,7 +23,7 @@ Todo es opcional salvo una fuente de lanzamientos. Lo que no configures se ocult
 | NAS de música compartida | `NAS_URL`, `NAS_API_KEY` | Buscar y descargar cada disco, y la pestaña Top 10 |
 | Airsonic / Subsonic | `AIRSONIC_*` | Ocultar lo que ya tienes |
 | qBittorrent | `QB_*` | Ocultar lo que ya has descargado |
-| Last.fm | `LASTFM_API_KEY` | Información de artista y disco |
+| Last.fm / ListenBrainz | — (opcional `LASTFM_API_URL`, `LASTFM_API_KEY`) | Información de artista y disco. Last.fm exige cuenta Pro desde diciembre de 2026: por defecto responde `lastfm_compat.py`, con la forma de Last.fm y datos de ListenBrainz, MusicBrainz, Cover Art Archive y Wikipedia, sin clave |
 
 Sin NAS, los discos se muestran igualmente, solo que sin descargas.
 

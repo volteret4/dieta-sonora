@@ -37,9 +37,15 @@ RADICALE_USERNAME = os.getenv("RADICALE_USERNAME")
 RADICALE_PW = os.getenv("RADICALE_PW")
 CALENDAR_NAME = os.getenv("CALENDAR_NAME")
 
+# Last.fm exige cuenta Pro desde dic. 2026: sin LASTFM_API_URL, las escuchas salen de
+# ListenBrainz con lastfm_compat (usuario LASTFM_USERNAME, o su equivalente en
+# LASTFM_COMPAT_LB_USERS), sin clave.
+LASTFM_API_URL = os.getenv("LASTFM_API_URL", "")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import lastfm_compat  # noqa: E402
+
 # Validar que todas las variables estén configuradas
 required_vars = {
-    'LASTFM_API_KEY': LASTFM_API_KEY,
     'LASTFM_USERNAME': LASTFM_USERNAME,
     'RADICALE_URL': RADICALE_URL,
     'RADICALE_USERNAME': RADICALE_USERNAME,
@@ -64,7 +70,6 @@ def get_scrobbles_since(days=1):
     Args:
         days: Número de días hacia atrás para buscar scrobbles (por defecto 1)
     """
-    url = 'http://ws.audioscrobbler.com/2.0/'
 
     # Timestamp de inicio (hace X días a las 00:00)
     start_date = datetime.now() - timedelta(days=days)
@@ -81,9 +86,15 @@ def get_scrobbles_since(days=1):
     }
 
     try:
-        response = requests.get(url, params=params)
-        response.raise_for_status()
-        data = response.json()
+        if LASTFM_API_URL:
+            response = requests.get(LASTFM_API_URL, params=params)
+            response.raise_for_status()
+            data = response.json()
+        else:
+            data = lastfm_compat.call({**params, 'api_key': LASTFM_API_KEY or ''},
+                                      os.getenv('LASTFM_COMPAT_MODE', 'compat'))
+            if 'error' in data:
+                raise RuntimeError(data.get('message', 'lastfm_compat'))
 
         albums = set()  # Usamos set para evitar duplicados
 
