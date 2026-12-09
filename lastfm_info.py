@@ -2,7 +2,11 @@
 Información enriquecida de artista/álbum para el panel lateral de dieta_sonora.
 
 Fuentes:
-  - Last.fm (api_key en LASTFM_API_KEY): bio, tags, listeners/playcount, similares.
+  - Last.fm: bio, tags, listeners/playcount, similares. Desde dic. 2026 su API exige
+    cuenta Pro (error 33), así que por defecto responde lastfm_compat.py dentro del
+    proceso (misma forma de JSON, datos de ListenBrainz/MusicBrainz/Cover Art Archive/
+    Wikipedia, sin clave). Con LASTFM_API_URL se pide por HTTP a esa URL (el Last.fm
+    real, con LASTFM_API_KEY, o un lastfm-compat en otra máquina).
   - MusicBrainz (sin api_key): fecha de lanzamiento, país y sello, como fallback
     para los metadatos que Last.fm no ofrece.
 
@@ -22,7 +26,7 @@ import time
 
 import requests
 
-LASTFM_URL = "https://ws.audioscrobbler.com/2.0/"
+import lastfm_compat
 
 MUSICBRAINZ_URL = "https://musicbrainz.org/ws/2"
 
@@ -45,9 +49,8 @@ def _lastfm_get(params):
     IMPORTANT: Last.fm siempre responde HTTP 200, incluso en errores.
     Hay que comprobar la clave 'error' en el cuerpo JSON.
     """
-    api_key = os.getenv("LASTFM_API_KEY")
-    if not api_key:
-        return None
+    url = os.getenv("LASTFM_API_URL", "")
+    api_key = os.getenv("LASTFM_API_KEY") or ""
     base_params = {
         "api_key": api_key,
         "format": "json",
@@ -55,8 +58,10 @@ def _lastfm_get(params):
     }
     base_params.update(params)
     try:
-        r = requests.get(LASTFM_URL, params=base_params, timeout=15)
-        data = r.json()
+        if url:
+            data = requests.get(url, params=base_params, timeout=15).json()
+        else:
+            data = lastfm_compat.call(base_params, os.getenv("LASTFM_COMPAT_MODE", "compat"))
     except Exception as e:
         print(f"    ⚠ Last.fm error: {e}")
         return None
