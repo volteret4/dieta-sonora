@@ -2,6 +2,8 @@
 
 Un panel con los discos nuevos de los artistas que sigues, pendientes de conseguir y escuchar.
 
+**[Instalación](#instalación-individual)** · **[Uso](#uso)** · [Documentación](https://volteret4.github.io/docs/proyectos/dieta-sonora/)
+
 ## Para qué sirve
 
 Si sigues a muchos artistas, los lanzamientos se pierden entre avisos. Dieta Sonora los junta en una pantalla con portada y dónde escucharlos, oculta lo que ya tienes y te deja descargar el resto desde tu NAS de música compartida con un clic.
@@ -64,6 +66,10 @@ Los datos generados viven en `data/` y sobreviven a una reconstrucción.
 ## Instalación desde tumtumpa
 
 Este módulo forma parte de [tumtumpa](https://github.com/volteret4/tumtumpa-web), que permite elegir qué módulos instalar: [ver la instalación](https://github.com/volteret4/tumtumpa-web#instalación). Allí se llama `dieta_sonora`.
+
+## Uso
+
+Abre el panel y pulsa **Buscar novedades** para traer los lanzamientos. En **Pendientes**, cada disco tiene su vídeo y su información; con un NAS configurado, también la descarga.
 
 ## Versión pública
 
